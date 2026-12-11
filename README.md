@@ -30,14 +30,25 @@ Open `index.html` in any browser, or serve the folder statically
 (`python3 -m http.server`). Tests: `node tests/test_search.js` (8 retrieval
 checks). Regenerate data after editing the dataset source: `python3 build_data.py`.
 
-## Adaption usage — honest status
+## Adaption usage — run results (11 Dec 2026)
 
-The seed dataset in this repo is hand-written and structured for Adaption
-(prompt/completion JSONL). The Adaption improvement run (Adaptive Data on the
-seed + Invent for new form types, using the participant credits) is the planned
-next step before final submission; until that run is exported and merged, this
-repo does **not** claim Adaption-generated content. The app architecture makes
-that swap a data-only change (`build_data.py` regenerates `data.js`).
+An Adaption **Improve Data Quality** run was completed on 11 Dec 2026:
+
+- **Dataset:** `indian_form_faq_guide` (16 rows)
+- **Adapted dataset ID:** `e4934a32-998d-4093-a571-ebfda1245430`
+- **Blueprint:** "Plain-language answers for Indian form questions; preserve all
+  facts exactly; keep answers short; no invented rules or documents"
+- **Settings:** recipes off, hallucination mitigation on
+- **Quality:** 6.0 → 6.8 (+13.3%)
+- **Cost:** 1 credit (balance after run: 1,747)
+
+**Fact-preservation gate:** a spot-check of the adapted output found drift —
+the photo row invented portal size examples that were not in the source. Because
+form guidance must never invent rules, the shipped app keeps the curated seed
+answers as its knowledge base. The adapted output is kept at
+`data/form_qa_adaption.jsonl` for reference and future row-by-row review; only
+rows that pass the fact-preservation check will be merged, as a data-only change
+(`build_data.py` regenerates `data.js`).
 
 ## Stack
 
